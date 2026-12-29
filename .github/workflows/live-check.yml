@@ -32,7 +32,7 @@ jobs:
         id: check
         uses: orbitechllc/github-action-orbitech-domain-security@upgrade-domain-free-trial
         with:
-          domain: orbitechllc.com
+          domain: example.com
           upload-sarif: true
           pr-comment: true
       - run: 'echo "score=${{ steps.check.outputs.domain-score }} remaining=${{ steps.check.outputs.trial-remaining }} sarif=${{ steps.check.outputs.sarif-upload-id }}"'
