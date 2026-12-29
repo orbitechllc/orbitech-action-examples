@@ -1,0 +1,38 @@
+name: Orbitech live check
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  sbom:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      security-events: write
+      pull-requests: write
+    steps:
+      - name: Check dependencies
+        id: check
+        uses: orbitechllc/github-action-orbitech-compliance@upgrade-sbom-free-trial
+        with:
+          upload-sarif: true
+          pr-comment: true
+      - run: 'echo "verdict=${{ steps.check.outputs.sbom-verdict }} vulns=${{ steps.check.outputs.sbom-vulnerabilities }} remaining=${{ steps.check.outputs.trial-remaining }} sarif=${{ steps.check.outputs.sarif-upload-id }}"'
+  domain:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      security-events: write
+      pull-requests: write
+    steps:
+      - name: Check domain
+        id: check
+        uses: orbitechllc/github-action-orbitech-domain-security@upgrade-domain-free-trial
+        with:
+          domain: orbitechllc.com
+          upload-sarif: true
+          pr-comment: true
+      - run: 'echo "score=${{ steps.check.outputs.domain-score }} remaining=${{ steps.check.outputs.trial-remaining }} sarif=${{ steps.check.outputs.sarif-upload-id }}"'
